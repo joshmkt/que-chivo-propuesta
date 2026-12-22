@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>que chivo — Propuesta de Branding &amp; Social Media</title>
+  <meta name="description" content="Propuesta estratégica de Branding Streetwear, Social Media Marketing &amp; Content Creation para Que Chivo, preparada por Jonathan Aquino (22/12/2026)." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23151618'/%3E%3Ctext x='16' y='21' font-family='monospace' font-size='12' font-weight='700' text-anchor='middle' fill='%23F3EFE6'%3EQC%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Navegación flotante minimalista (estilo Swayline) -->
+  <header class="site-nav" aria-label="Navegación principal">
+    <a href="#ch-0" class="nav-brand" id="nav-brand-home">
+      <span class="nav-monogram">QC</span>
+      <span class="nav-brand-name">que chivo<span class="nav-brand-sub"> propuesta</span></span>
+    </a>
+
+    <nav class="nav-pill-bar" id="nav-pill-bar" aria-label="Capítulos"></nav>
+
+    <a href="#ch-6" class="nav-cta-pill" id="nav-cta-builder">Armar ruta →</a>
+  </header>
+
+  <!-- Botón flotante discreto para presentar en vivo -->
+  <button type="button" class="presenter-fab" id="btn-presenter-toggle" aria-expanded="false" aria-controls="presenter-popover">
+    <span aria-hidden="true">⊹</span>
+    <span>Presentar</span>
+  </button>
+
+  <aside class="presenter-popover" id="presenter-popover" aria-label="Controles de presentación">
+    <div class="popover-head">
+      <span>Modo presentación</span>
+      <span id="pop-chapter-counter">01 / 08</span>
+    </div>
+    <div class="popover-actions">
+      <button type="button" class="pop-btn" id="btn-pendulum-pause">Pausar péndulo</button>
+      <button type="button" class="pop-btn" id="btn-fullscreen-pop">Pantalla llena</button>
+      <button type="button" class="pop-btn" id="btn-swing-left">Ver oscuro</button>
+      <button type="button" class="pop-btn" id="btn-swing-right">Ver claro</button>
+    </div>
+    <div class="popover-chapters" id="popover-chapters"></div>
+    <div class="popover-hint">Atajos: ↑ ↓ avanzar · teclas 1–8 · F pantalla completa</div>
+  </aside>
+
+  <main id="main-flow">
+
+    <!-- ═══ 00 · HERO PÉNDULO INTERACTIVO (SWAYLINE) ═══ -->
+    <section class="hero-pendulum" id="ch-0" data-chapter-index="0">
+      <!-- Capa izquierda: Asfalto oscuro -->
+      <div class="hero-split-layer hero-split-layer--dark" aria-hidden="false">
+        <div class="hero-statement">
+          <h1 class="hero-display-line">¿Imprenta<br /><span class="hero-display-serif">genérica</span><br />o marca?</h1>
+        </div>
+      </div>
+
+      <!-- Capa derecha: Papel algodón cálido (recortada dinámicamente por el péndulo) -->
+      <div class="hero-split-layer hero-split-layer--paper" id="hero-split-right" aria-hidden="true">
+        <div class="hero-statement">
+          <span class="hero-display-line">Custom<br /><span class="hero-display-serif">Streetwear</span><br />real.</span>
+        </div>
+      </div>
+
+      <!-- Cordón SVG con sombra proyectada sobre la pared -->
+      <svg class="pendulum-svg" aria-hidden="true">
+        <line id="pendulum-cord-shadow" x1="50%" y1="-40" x2="50%" y2="420"></line>
+        <line id="pendulum-cord" x1="50%" y1="-40" x2="50%" y2="420"></line>
+      </svg>
+
+      <!-- Sombra difusa física del hangtag -->
+      <div class="pendulum-bob-shadow" id="pendulum-bob-shadow" aria-hidden="true"></div>
+
+      <!-- Etiqueta física kraft colgante (arrastrable) -->
+      <div class="pendulum-bob" id="pendulum-bob" role="button" tabindex="0" aria-label="Etiqueta colgante Que Chivo: arrastra para mover el péndulo">
+        <div class="pendulum-sheen" id="pendulum-sheen"></div>
+        <div class="bob-brand">Que Chivo</div>
+        <div class="bob-main">Drop<br />00</div>
+        <div class="bob-spec">280 GSM<br />OVERSIZE · SV</div>
+        <span class="bob-stamp">QC</span>
+        <div class="bob-barcode" aria-hidden="true"></div>
+      </div>
+
+      <!-- Pie mínimo editorial -->
+      <div class="hero-footer-caption">
+        <div class="hero-footer-caps">Custom Oversize · Gorras · Cápsula Cultural</div>
+        <div class="hero-footer-meta">que chivo · jonathan aquino · 22.12.2026</div>
+        <div class="hero-drag-hint">Arrastra la etiqueta o desliza para explorar</div>
+      </div>
+    </section>
+
+    <!-- ═══ 01 · DIAGNÓSTICO (PAPEL ALGODÓN CÁLIDO) ═══ -->
+    <section class="band band--paper" id="ch-1" data-chapter-index="1">
+      <div class="wrap">
+        <div class="diag-layout">
+          <div class="diag-sticky reveal">
+            <div class="section-index"><span class="dot"></span> 01 · Diagnóstico</div>
+            <h2 class="editorial-h2">La demanda ya está <em>comprobada.</em></h2>
+            <p class="editorial-lead">
+              Que Chivo ya superó la barrera más difícil: demostrar que su producto vende. Haber generado retorno en Facebook —aún publicando de forma irregular y sin identidad definida— valida sus camisas oversize personalizadas, stock urbano y gorras.
+            </p>
+
+            <div class="scale-meter">
+              <div class="scale-meter-top">
+                <span class="scale-big">25%</span>
+                <span class="mono-spec" style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);">DEDICACIÓN → META</span>
+                <span class="scale-big scale-big--accent">100%</span>
+              </div>
+              <div class="scale-rail" id="scale-rail"><div class="scale-fill"></div></div>
+              <div class="scale-labels">
+                <span>Hoy: 25%</span>
+                <span>Marca registrable</span>
+                <span>Tienda física</span>
+              </div>
+            </div>
+
+            <figure class="diag-photo">
+              <div class="photo-frame" style="height:100%;">
+                <img src="./assets/hero-oversize.webp" alt="Editorial streetwear camisa oversize negra heavyweight frente a muro de concreto crudo" data-parallax="0.06" />
+              </div>
+              <figcaption class="photo-caption">
+                <span>01 — Custom Oversize</span>
+                <span>Concreto &amp; algodón pesado</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="editorial-rows reveal" id="challenges-rows"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 02 · METODOLOGÍA (ASFALTO OSCURO) ═══ -->
+    <section class="band band--dark" id="ch-2" data-chapter-index="2">
+      <div class="wrap">
+        <div class="split-head reveal">
+          <div>
+            <div class="section-index"><span class="dot"></span> 02 · Metodología</div>
+            <h2 class="editorial-h2">Orden antes que <em>volumen.</em></h2>
+          </div>
+          <p class="editorial-lead">
+            Muchas marcas invierten en publicaciones sueltas sin base previa: mezclan estilos y pagan anuncios sin una identidad que respalde su precio. Operamos bajo cuatro etapas secuenciales.
+          </p>
+        </div>
+
+        <div class="method-strip reveal" id="method-strip"></div>
+
+        <div class="split-note reveal" id="split-note"></div>
+      </div>
+    </section>
+
+    <!-- ═══ 03 · PROPUESTA 1: BRANDING (PAPEL ALGODÓN CÁLIDO) ═══ -->
+    <section class="band band--paper" id="ch-3" data-chapter-index="3">
+      <div class="wrap">
+        <div class="split-head reveal">
+          <div>
+            <div class="section-index"><span class="dot"></span> 03 · Propuesta 1 — Inversión única</div>
+            <h2 class="editorial-h2">Branding &amp; identidad <em>de marca.</em></h2>
+          </div>
+          <p class="editorial-lead">
+            Reemplazar el logo genérico actual por una identidad streetwear reconocible, lista técnicamente para estampar camisas, bordar gorras, etiquetar pedidos y tramitar el registro de marca a futuro.
+          </p>
+        </div>
+
+        <!-- Trío fotográfico editorial real sin cajas -->
+        <div class="lookbook-mosaic reveal">
+          <figure class="look-item--tall">
+            <div class="photo-frame">
+              <img src="./assets/hero-oversize.webp" alt="Camiseta boxy oversize negra con luz lateral cálida sobre concreto" data-parallax="0.05" />
+            </div>
+            <figcaption class="photo-caption">
+              <span>01 — Corte Oversize</span>
+              <span>Custom &amp; Stock</span>
+            </figcaption>
+          </figure>
+          <figure class="look-item--wide">
+            <div class="photo-frame">
+              <img src="./assets/cap-concrete.webp" alt="Gorra estructurada negra mate sobre bloque de concreto brutalista" data-parallax="0.08" />
+            </div>
+            <figcaption class="photo-caption">
+              <span>02 — Línea de Gorras</span>
+              <span>Isotipo bordable</span>
+            </figcaption>
+          </figure>
+          <figure class="look-item--wide">
+            <div class="photo-frame">
+              <img src="./assets/fabric-tag.webp" alt="Detalle macro de camiseta gris carbón doblada con hangtag negro, etiqueta tejida e imperdible" data-parallax="0.04" />
+            </div>
+            <figcaption class="photo-caption">
+              <span>03 — Etiqueta &amp; Empaque</span>
+              <span>Propuesta Nivel 3</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="rate-toolbar reveal">
+          <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Etapa: Pensar · Pago único (50% / 50%)</span>
+          <div class="seg-toggle" role="tablist" aria-label="Vista de Branding">
+            <button type="button" class="seg-btn is-active" id="btn-branding-cards" role="tab" aria-selected="true" aria-controls="branding-cards-panel">Vista detallada</button>
+            <button type="button" class="seg-btn" id="btn-branding-table" role="tab" aria-selected="false" aria-controls="branding-table-panel">Tabla comparativa</button>
+          </div>
+        </div>
+
+        <div id="branding-cards-panel" class="view-panel reveal">
+          <div class="rate-columns" id="branding-columns"></div>
+        </div>
+        <div id="branding-table-panel" class="view-panel" hidden>
+          <div class="table-wrap" id="branding-table-wrap"></div>
+        </div>
+
+        <div class="reveal">
+          <button type="button" class="terms-toggle" id="btn-branding-terms" aria-expanded="false" aria-controls="branding-terms-body">
+            <span>Condiciones comerciales — Propuesta 1 (Branding)</span>
+            <span class="terms-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="terms-body" id="branding-terms-body" hidden>
+            <div class="terms-grid" id="branding-terms-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 04 · ESTRATEGIA DIGITAL (ASFALTO OSCURO) ═══ -->
+    <section class="band band--dark" id="ch-4" data-chapter-index="4">
+      <div class="wrap">
+        <div class="split-head reveal">
+          <div>
+            <div class="section-index"><span class="dot"></span> 04 · Ecosistema y estrategia</div>
+            <h2 class="editorial-h2">Cada red con una misión <em>clara.</em></h2>
+          </div>
+          <p class="editorial-lead">
+            En lugar de repetir publicaciones sin dirección, asignamos un rol concreto a Facebook, Instagram y TikTok respaldado por cuatro pilares y un flujo ágil de cotización.
+          </p>
+        </div>
+
+        <div class="strategy-feature reveal">
+          <figure>
+            <div class="photo-frame strategy-photo">
+              <img src="./assets/capsule-urban.webp" alt="Dos siluetas en camisetas oversize negra y hueso sobre gradas de concreto brutalista al atardecer" data-parallax="0.06" />
+            </div>
+            <figcaption class="photo-caption">
+              <span>Cápsula Cultural · El Salvador</span>
+              <span>Estética urbana, cero souvenir</span>
+            </figcaption>
+          </figure>
+
+          <div id="channels-list"></div>
+        </div>
+
+        <div class="pillars-open-grid reveal" id="pillars-open-grid"></div>
+
+        <div class="formats-signals-strip reveal">
+          <div>
+            <div class="strip-label">Formatos y flujo de cotizaciones</div>
+            <div class="clean-list" id="formats-clean-list"></div>
+          </div>
+          <div>
+            <div class="strip-label">Tres señales reales de seguimiento</div>
+            <div class="clean-list" id="kpis-clean-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 05 · PROPUESTA 2: SOCIAL MEDIA & ADS (PAPEL ALGODÓN CÁLIDO) ═══ -->
+    <section class="band band--paper" id="ch-5" data-chapter-index="5">
+      <div class="wrap">
+        <div class="split-head reveal">
+          <div>
+            <div class="section-index"><span class="dot"></span> 05 · Propuesta 2 — Mensualidad</div>
+            <h2 class="editorial-h2">Social media, content &amp; <em>Meta Ads.</em></h2>
+          </div>
+          <p class="editorial-lead">
+            Un sistema progresivo de captación de cotizaciones diseñado para respetar el 25% de tiempo actual y preparar la transición ordenada hacia el 100%.
+          </p>
+        </div>
+
+        <div class="rate-toolbar reveal">
+          <span style="font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Etapas: Dirigir → Ejecutar → Medir</span>
+          <div class="seg-toggle" role="tablist" aria-label="Vista de Social Media">
+            <button type="button" class="seg-btn is-active" id="btn-social-cards" role="tab" aria-selected="true" aria-controls="social-cards-panel">Vista detallada</button>
+            <button type="button" class="seg-btn" id="btn-social-table" role="tab" aria-selected="false" aria-controls="social-table-panel">Tabla comparativa</button>
+          </div>
+        </div>
+
+        <div id="social-cards-panel" class="view-panel reveal">
+          <div class="rate-columns" id="social-columns"></div>
+        </div>
+        <div id="social-table-panel" class="view-panel" hidden>
+          <div class="table-wrap" id="social-table-wrap"></div>
+        </div>
+
+        <div class="reveal">
+          <button type="button" class="terms-toggle" id="btn-social-terms" aria-expanded="false" aria-controls="social-terms-body">
+            <span>Criterios de contabilización y condiciones — Propuesta 2 (7 puntos)</span>
+            <span class="terms-plus" aria-hidden="true">+</span>
+          </button>
+          <div class="terms-body" id="social-terms-body" hidden>
+            <div class="terms-grid" id="social-terms-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 06 · PLAN ESCALONADO & ARMADOR (ASFALTO OSCURO) ═══ -->
+    <section class="band band--dark" id="ch-6" data-chapter-index="6">
+      <div class="wrap">
+        <div class="split-head reveal">
+          <div>
+            <div class="section-index"><span class="dot"></span> 06 · Plan escalonado</div>
+            <h2 class="editorial-h2">Arma tu ruta sin ahogar tu <em>flujo.</em></h2>
+          </div>
+          <p class="editorial-lead">
+            Implementa en dos pasos para no asumir ambos pagos el mismo mes. Selecciona la combinación y observa tu inversión, tiempos y bono en vivo.
+          </p>
+        </div>
+
+        <div class="timeline-open reveal">
+          <div class="t-step is-first">
+            <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;">Paso 01 · Mes 1</span>
+            <h3>Solo construcción de marca</h3>
+            <p>Arranca con Propuesta 1 (recomendado Nivel 2 en $200 USD, o Nivel 3 en $300 USD si quieres etiquetado desde ahora). 50% al iniciar y 50% contra entrega.</p>
+          </div>
+          <div class="t-step">
+            <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">Paso 02 · Mes 2 en adelante</span>
+            <h3>Activación y crecimiento</h3>
+            <p>Con la marca lista, inicia Nivel 2 ($125 USD/mes) con clips guiados o Nivel 3 ($200 USD/mes) delegando grabación presencial, TikTok y reporte mensual de Ads.</p>
+          </div>
+        </div>
+
+        <div class="builder-grid reveal">
+          <div>
+            <div class="builder-group">
+              <div class="builder-label">01. Propuesta 1 — Branding <span>Pago único · 50% / 50%</span></div>
+              <div class="choice-rows" id="builder-brand-rows"></div>
+            </div>
+
+            <div class="builder-group">
+              <div class="builder-label">02. Propuesta 2 — Social Media &amp; Ads <span>Mensual desde Mes 2</span></div>
+              <div class="choice-rows" id="builder-social-rows"></div>
+            </div>
+
+            <label class="commit-row" for="toggle-commit-3m">
+              <div>
+                <strong>Compromiso inicial de 3 meses (Propuesta 2)</strong>
+                <span>Desbloquea el bono por aprobación conjunta junto con Nivel 2 o Nivel 3.</span>
+              </div>
+              <input type="checkbox" class="pill-switch" id="toggle-commit-3m" checked />
+            </label>
+          </div>
+
+          <aside class="order-sheet" aria-live="polite">
+            <div class="order-head">
+              <div>
+                <div style="font-family:var(--font-mono);font-size:0.64rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--paper-muted);">Resumen seleccionado</div>
+                <div class="order-title">Que Chivo</div>
+              </div>
+              <div class="order-meta">22 / 12 / 2026<br />VIG. 15 DÍAS</div>
+            </div>
+
+            <div class="order-hero">
+              <div>
+                <div class="order-hero-k">Hoy · Anticipo inicial</div>
+                <div class="order-hero-sub" id="rcpt-today-sub">50% para activar Branding</div>
+              </div>
+              <div class="order-hero-num" id="rcpt-today-amount">$100</div>
+            </div>
+
+            <div class="order-line"><span>Branding</span><span id="rcpt-brand-name">Branding Streetwear ($200)</span></div>
+            <div class="order-line"><span>Contra entrega archivos</span><span id="rcpt-delivery-amount">$100 USD</span></div>
+            <div class="order-line"><span>Mensualidad (Mes 2+)</span><span id="rcpt-monthly-amount">$125 USD / mes</span></div>
+            <div class="order-line"><span>Tiempo tuyo requerido</span><span id="rcpt-owner-time">30–45 min / mes</span></div>
+            <div class="order-line"><span>Cronograma</span><span id="rcpt-timeline">Mes 1 → Mes 2+</span></div>
+
+            <div class="bonus-strip is-unlocked" id="rcpt-bonus-box">
+              <span class="bonus-tag" id="rcpt-bonus-tag">Bono por aprobación conjunta · Desbloqueado</span>
+              <span id="rcpt-bonus-text"></span>
+            </div>
+
+            <p class="order-foot-note">Montos en USD. El presupuesto publicitario pagado a Meta corre aparte desde la cuenta de Que Chivo.</p>
+
+            <button type="button" class="primary-pill-btn" id="btn-copy-summary-builder">Copiar resumen del acuerdo</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ 07 · RESPALDO & PRÓXIMOS PASOS (PAPEL ALGODÓN CÁLIDO) ═══ -->
+    <section class="band band--paper" id="ch-7" data-chapter-index="7">
+      <div class="wrap">
+        <div class="split-head reveal">
+          <div>
+            <div class="section-index"><span class="dot"></span> 07 · Cierre</div>
+            <h2 class="editorial-h2">Listos para <em>arrancar.</em></h2>
+          </div>
+          <p class="editorial-lead">
+            Tres pasos concretos para activar la nueva etapa de Que Chivo con orden, estética y claridad desde el día uno.
+          </p>
+        </div>
+
+        <div class="author-block reveal">
+          <div>
+            <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Presentada por</div>
+            <div class="author-name">Jonathan<br />Aquino</div>
+            <div class="author-role">Especialista en Social Media Marketing &amp; Branding</div>
+            <div class="author-meta">22/12/2026 · AMSS, El Salvador</div>
+          </div>
+
+          <div class="clean-list" id="authority-list"></div>
+        </div>
+
+        <div class="steps-open-grid reveal" id="next-steps-open"></div>
+
+        <div class="closing-actions reveal">
+          <p class="editorial-lead" style="max-width:46ch;">
+            Copia al instante el resumen exacto de la combinación elegida para confirmarlo por WhatsApp o correo.
+          </p>
+          <div class="closing-btns">
+            <button type="button" class="primary-pill-btn primary-pill-btn--accent" id="btn-copy-summary-final">Copiar resumen del acuerdo</button>
+            <a href="#ch-0" class="ghost-pill-btn" id="btn-back-top">Volver arriba ↑</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-colophon">
+    <div class="colophon-inner">
+      <span>que chivo · custom streetwear</span>
+      <span>jonathan aquino — especialista en social media marketing &amp; branding</span>
+      <span>22/12/2026 · vigencia 15 días calendario</span>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
