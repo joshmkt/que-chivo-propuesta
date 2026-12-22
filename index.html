@@ -40,10 +40,10 @@
       <span id="pop-chapter-counter">01 / 08</span>
     </div>
     <div class="popover-actions">
-      <button type="button" class="pop-btn" id="btn-pendulum-pause">Pausar péndulo</button>
+      <button type="button" class="pop-btn" id="btn-pop-prev">← Anterior</button>
+      <button type="button" class="pop-btn" id="btn-pop-next">Siguiente →</button>
       <button type="button" class="pop-btn" id="btn-fullscreen-pop">Pantalla llena</button>
-      <button type="button" class="pop-btn" id="btn-swing-left">Ver oscuro</button>
-      <button type="button" class="pop-btn" id="btn-swing-right">Ver claro</button>
+      <button type="button" class="pop-btn" id="btn-pop-copy">Copiar resumen</button>
     </div>
     <div class="popover-chapters" id="popover-chapters"></div>
     <div class="popover-hint">Atajos: ↑ ↓ avanzar · teclas 1–8 · F pantalla completa</div>
@@ -51,46 +51,49 @@
 
   <main id="main-flow">
 
-    <!-- ═══ 00 · HERO PÉNDULO INTERACTIVO (SWAYLINE) ═══ -->
-    <section class="hero-pendulum" id="ch-0" data-chapter-index="0">
-      <!-- Capa izquierda: Asfalto oscuro -->
-      <div class="hero-split-layer hero-split-layer--dark" aria-hidden="false">
-        <div class="hero-statement">
-          <h1 class="hero-display-line">¿Imprenta<br /><span class="hero-display-serif">genérica</span><br />o marca?</h1>
+    <!-- ═══ 00 · PORTADA EDITORIAL QUE CHIVO ═══ -->
+    <section class="hero-cover band band--dark" id="ch-0" data-chapter-index="0">
+      <div class="wrap">
+        <div class="hero-cover-grid">
+          <div class="hero-cover-copy">
+            <div class="section-index"><span class="dot"></span> Propuesta Estratégica · 22/12/2026</div>
+            <h1 class="hero-title">Que Chivo.</h1>
+            <p class="hero-subtitle">
+              Branding, Social Media &amp; Content Creation <em>para Custom Streetwear.</em>
+            </p>
+            <p class="hero-lead">
+              De demanda comprobada al 25% a una marca streetwear sólida, registrable y con un sistema constante de cotizaciones.
+            </p>
+            <div class="hero-actions">
+              <a href="#ch-1" class="primary-pill-btn primary-pill-btn--accent" id="btn-hero-start">Comenzar recorrido ↓</a>
+              <a href="#ch-6" class="ghost-pill-btn" id="btn-hero-builder">Ir al armador →</a>
+            </div>
+            <div class="hero-meta-strip">
+              <div class="hero-meta-item">
+                <span class="hero-meta-k">Preparada por</span>
+                <span class="hero-meta-v">Jonathan Aquino</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-k">Ubicación</span>
+                <span class="hero-meta-v">Santa Ana, El Salvador</span>
+              </div>
+              <div class="hero-meta-item">
+                <span class="hero-meta-k">Vigencia</span>
+                <span class="hero-meta-v">15 días calendario</span>
+              </div>
+            </div>
+          </div>
+
+          <figure class="hero-cover-media">
+            <div class="photo-frame hero-cover-frame">
+              <img src="./assets/hero-oversize.webp" alt="Editorial streetwear camisa oversize negra heavyweight frente a muro de concreto crudo" data-parallax="0.06" />
+            </div>
+            <figcaption class="photo-caption">
+              <span>Que Chivo · Custom Oversize &amp; Gorras</span>
+              <span>Drop 00</span>
+            </figcaption>
+          </figure>
         </div>
-      </div>
-
-      <!-- Capa derecha: Papel algodón cálido (recortada dinámicamente por el péndulo) -->
-      <div class="hero-split-layer hero-split-layer--paper" id="hero-split-right" aria-hidden="true">
-        <div class="hero-statement">
-          <span class="hero-display-line">Custom<br /><span class="hero-display-serif">Streetwear</span><br />real.</span>
-        </div>
-      </div>
-
-      <!-- Cordón SVG con sombra proyectada sobre la pared -->
-      <svg class="pendulum-svg" aria-hidden="true">
-        <line id="pendulum-cord-shadow" x1="50%" y1="-40" x2="50%" y2="420"></line>
-        <line id="pendulum-cord" x1="50%" y1="-40" x2="50%" y2="420"></line>
-      </svg>
-
-      <!-- Sombra difusa física del hangtag -->
-      <div class="pendulum-bob-shadow" id="pendulum-bob-shadow" aria-hidden="true"></div>
-
-      <!-- Etiqueta física kraft colgante (arrastrable) -->
-      <div class="pendulum-bob" id="pendulum-bob" role="button" tabindex="0" aria-label="Etiqueta colgante Que Chivo: arrastra para mover el péndulo">
-        <div class="pendulum-sheen" id="pendulum-sheen"></div>
-        <div class="bob-brand">Que Chivo</div>
-        <div class="bob-main">Drop<br />00</div>
-        <div class="bob-spec">280 GSM<br />OVERSIZE · SV</div>
-        <span class="bob-stamp">QC</span>
-        <div class="bob-barcode" aria-hidden="true"></div>
-      </div>
-
-      <!-- Pie mínimo editorial -->
-      <div class="hero-footer-caption">
-        <div class="hero-footer-caps">Custom Oversize · Gorras · Cápsula Cultural</div>
-        <div class="hero-footer-meta">que chivo · jonathan aquino · 22.12.2026</div>
-        <div class="hero-drag-hint">Arrastra la etiqueta o desliza para explorar</div>
       </div>
     </section>
 
@@ -121,10 +124,10 @@
 
             <figure class="diag-photo">
               <div class="photo-frame" style="height:100%;">
-                <img src="./assets/hero-oversize.webp" alt="Editorial streetwear camisa oversize negra heavyweight frente a muro de concreto crudo" data-parallax="0.06" />
+                <img src="./assets/cap-concrete.webp" alt="Gorra estructurada negra mate sobre bloque de concreto brutalista" data-parallax="0.06" />
               </div>
               <figcaption class="photo-caption">
-                <span>01 — Custom Oversize</span>
+                <span>01 — Línea de Gorras</span>
                 <span>Concreto &amp; algodón pesado</span>
               </figcaption>
             </figure>
@@ -408,7 +411,7 @@
             <div style="font-family:var(--font-mono);font-size:0.66rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:0.5rem;">Presentada por</div>
             <div class="author-name">Jonathan<br />Aquino</div>
             <div class="author-role">Especialista en Social Media Marketing &amp; Branding</div>
-            <div class="author-meta">22/12/2026 · AMSS, El Salvador</div>
+            <div class="author-meta">22/12/2026 · Santa Ana, El Salvador</div>
           </div>
 
           <div class="clean-list" id="authority-list"></div>

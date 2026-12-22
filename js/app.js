@@ -1,8 +1,8 @@
 /**
- * Controlador principal — Que Chivo (Rediseño Editorial Swayline)
+ * Controlador principal — Que Chivo (Edición Editorial)
  * Renderiza el contenido completo en layouts editoriales abiertos sin cajas IA,
- * sincroniza la píldora activa superior con el scroll, controla el péndulo
- * físico del Hero, los toggles de tabla, el Armador en vivo y los atajos.
+ * sincroniza la píldora activa superior con el scroll, controla parallax sutil,
+ * los toggles de tabla, el Armador en vivo y los atajos de presentación.
  */
 
 import {
@@ -25,7 +25,6 @@ import {
   calculateProposalRoute,
   formatSummaryText,
 } from "./proposal-data.js";
-import { initPendulumHero, initEditorialParallax } from "./pendulum.js";
 
 const NAV_DOT_COLORS = [
   "#d94e28", "#b9a77e", "#8fa0a8", "#a8574b",
@@ -45,9 +44,36 @@ const state = {
   popoverOpen: false,
 };
 
-let pendulum = null;
 let lastCalc = null;
 let toastTimer = null;
+
+function initEditorialParallax() {
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const els = Array.from(document.querySelectorAll("[data-parallax]"));
+  if (!els.length) return;
+  let ticking = false;
+  function update() {
+    const vh = window.innerHeight || 900;
+    for (let i = 0; i < els.length; i++) {
+      const el = els[i];
+      const rect = el.getBoundingClientRect();
+      if (rect.bottom < -120 || rect.top > vh + 120) continue;
+      const speed = parseFloat(el.getAttribute("data-parallax")) || 0.06;
+      const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+      const shift = Math.max(-28, Math.min(28, progress * speed * 320));
+      el.style.transform = `translate3d(0, ${shift.toFixed(1)}px, 0) scale(1.06)`;
+    }
+    ticking = false;
+  }
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  window.addEventListener("resize", update, { passive: true });
+  update();
+}
 
 function renderNavAndPopover() {
   const pillBar = document.getElementById("nav-pill-bar");
@@ -221,9 +247,9 @@ function renderStrategyAndSocial() {
   ).join("");
 
   document.getElementById("social-table-wrap").innerHTML = buildComparisonTable(
-    ["Dimensión", "Nivel 1: Presencia Constante", "Nivel 2: Captación de Cotizaciones ★", "Nivel 3: Crecimiento 360° + Ads"],
+    ["Dimensión", "Nivel 1: Presencia Constante", "Nivel 2: Captación de Cotizaciones", "Nivel 3: Crecimiento 360° + Ads"],
     SOCIAL_TABLE_ROWS,
-    2
+    -1
   );
 
   document.getElementById("social-terms-grid").innerHTML = SOCIAL_TERMS.map(
@@ -472,28 +498,22 @@ function setupReveals() {
 }
 
 function bindEvents() {
-  const pauseBtn = document.getElementById("btn-pendulum-pause");
   document.getElementById("btn-presenter-toggle").addEventListener("click", (e) => {
     e.stopPropagation();
     state.popoverOpen ? closePopover() : openPopover();
   });
 
-  pauseBtn.addEventListener("click", () => {
-    if (!pendulum) return;
-    const isPaused = pendulum.togglePause();
-    pauseBtn.textContent = isPaused ? "Reanudar péndulo" : "Pausar péndulo";
+  document.getElementById("btn-pop-prev").addEventListener("click", () => {
+    jumpToChapter(state.activeChapter - 1, true);
   });
 
-  document.getElementById("btn-swing-left").addEventListener("click", () => {
-    pendulum?.setPreset(0.68);
-    pauseBtn.textContent = "Reanudar péndulo";
-    jumpToChapter(0, true);
+  document.getElementById("btn-pop-next").addEventListener("click", () => {
+    jumpToChapter(state.activeChapter + 1, true);
   });
 
-  document.getElementById("btn-swing-right").addEventListener("click", () => {
-    pendulum?.setPreset(-0.68);
-    pauseBtn.textContent = "Reanudar péndulo";
-    jumpToChapter(0, true);
+  document.getElementById("btn-pop-copy").addEventListener("click", () => {
+    copySummary();
+    closePopover();
   });
 
   document.getElementById("btn-fullscreen-pop").addEventListener("click", toggleFullscreen);
@@ -544,7 +564,6 @@ function init() {
   setupTermsDrawer("btn-branding-terms", "branding-terms-body");
   setupTermsDrawer("btn-social-terms", "social-terms-body");
 
-  pendulum = initPendulumHero();
   initEditorialParallax();
   updateRouteBuilder();
   bindEvents();
